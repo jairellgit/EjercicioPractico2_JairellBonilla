@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="layout :: header"></div>
+<div th:replace="layout :: navbar"></div>
+
+<section>
+    <h2 th:text="${tituloPagina}"></h2>
+
+    <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}"><br>
+
+        <label>Apellido:</label>
+        <input type="text" th:field="*{apellido}"><br>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}"><br>
+
+        <label>Contraseña:</label>
+        <input type="password" th:field="*{password}"><br>
+
+        <label>Rol:</label>
+        <select th:field="*{rol.id}">
+            <option th:each="r : ${roles}"
+                    th:value="${r.id}"
+                    th:text="${r.nombre}"></option>
+        </select><br>
+
+        <label>Activo:</label>
+        <input type="checkbox" th:field="*{activo}"><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+</section>
+
+<div th:replace="layout :: footer"></div>
+
+</body>
+</html>

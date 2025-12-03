@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Usuario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="layout :: header"></div>
+<div th:replace="layout :: navbar"></div>
+
+<section>
+    <h2>Detalle del Usuario</h2>
+
+    <p>ID: <span th:text="${usuario.id}"></span></p>
+    <p>Nombre: <span th:text="${usuario.nombre}"></span></p>
+    <p>Apellido: <span th:text="${usuario.apellido}"></span></p>
+    <p>Email: <span th:text="${usuario.email}"></span></p>
+    <p>Rol: <span th:text="${usuario.rol.nombre}"></span></p>
+    <p>Activo: <span th:text="${usuario.activo}"></span></p>
+
+    <a th:href="@{/usuarios}">Volver</a>
+</section>
+
+<div th:replace="layout :: footer"></div>
+
+</body>
+</html>

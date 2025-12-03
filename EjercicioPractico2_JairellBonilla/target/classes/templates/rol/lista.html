@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Roles</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="layout :: header"></div>
+<div th:replace="layout :: navbar"></div>
+
+<section>
+    <h2>Listado de Roles</h2>
+    <a th:href="@{/roles/nuevo}">Nuevo Rol</a>
+
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="r : ${roles}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.nombre}"></td>
+            <td th:text="${r.descripcion}"></td>
+            <td>
+                <a th:href="@{'/roles/editar/' + ${r.id}}">Editar</a> |
+                <a th:href="@{'/roles/eliminar/' + ${r.id}}"
+                   onclick="return confirm('¿Eliminar rol?');">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<div th:replace="layout :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{layout :: header}"></div>
+<div th:replace="~{layout :: navbar}"></div>
+
+<section>
+    <h2>Listado de Usuarios</h2>
+    <a th:href="@{/usuarios/nuevo}">Nuevo Usuario</a>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.nombre}"></td>
+            <td th:text="${u.apellido}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.rol.nombre}"></td>
+            <td th:text="${u.activo}"></td>
+            <td>
+                <a th:href="@{'/usuarios/detalle/' + ${u.id}}">Ver</a> |
+                <a th:href="@{'/usuarios/editar/' + ${u.id}}">Editar</a> |
+                <a th:href="@{'/usuarios/eliminar/' + ${u.id}}"
+                   onclick="return confirm('¿Eliminar usuario?');">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

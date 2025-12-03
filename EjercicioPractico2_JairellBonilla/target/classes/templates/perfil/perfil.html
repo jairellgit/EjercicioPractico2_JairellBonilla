@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="layout :: header"></div>
+<div th:replace="layout :: navbar"></div>
+
+<section>
+
+    <h2>Mi Perfil</h2>
+
+    <p>Nombre: <span th:text="${usuario.nombre}"></span></p>
+    <p>Apellido: <span th:text="${usuario.apellido}"></span></p>
+    <p>Email: <span th:text="${usuario.email}"></span></p>
+    <p>Rol: <span th:text="${usuario.rol.nombre}"></span></p>
+
+</section>
+
+<div th:replace="layout :: footer"></div>
+
+</body>
+</html>

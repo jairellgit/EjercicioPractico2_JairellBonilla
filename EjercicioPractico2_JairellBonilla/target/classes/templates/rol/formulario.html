@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rol</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="layout :: header"></div>
+<div th:replace="layout :: navbar"></div>
+
+<section>
+
+    <h2 th:text="${tituloPagina}"></h2>
+
+    <form th:action="@{/roles/guardar}" th:object="${rol}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}"><br>
+
+        <label>Descripción:</label>
+        <input type="text" th:field="*{descripcion}"><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+</section>
+
+<div th:replace="layout :: footer"></div>
+
+</body>
+</html>

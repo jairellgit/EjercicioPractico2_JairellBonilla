@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{layout :: header}"></div>
+<div th:replace="~{layout :: navbar}"></div>
+
+<section>
+    <h2>Bienvenido a la Plataforma</h2>
+    <p>Inicie sesión para acceder a las funcionalidades.</p>
+    <a th:href="@{/login}">Ir al Login</a>
+</section>
+
+<div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>
